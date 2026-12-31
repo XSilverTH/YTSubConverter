@@ -768,6 +768,7 @@ namespace YTSubConverter.Shared.Formats.Ass
                         OffsetType.Subscript => "ytsub",
                         OffsetType.Superscript => "ytsup",
                         OffsetType.Regular => "ytsur",
+                        _ => throw new NotSupportedException()
                     }
                 );
             }

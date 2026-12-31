@@ -69,7 +69,8 @@ namespace YTSubConverter.Shared.Formats.Ttml
                                                    : context.Style.InitialStyle.FontSize.Resolve(TtmlResolutionContext.CreateInitialContext(context.Document), progression)),
                        TtmlUnit.Cell => Value * GetSizeComponent(context.Document.VideoDimensions, progression) / GetSizeComponent(context.Document.CellResolution, progression),
                        TtmlUnit.RootWidth => Value / 100 * context.Document.VideoDimensions.Width,
-                       TtmlUnit.RootHeight => Value / 100 * context.Document.VideoDimensions.Height
+                       TtmlUnit.RootHeight => Value / 100 * context.Document.VideoDimensions.Height,
+                       _ => throw new NotSupportedException()
                    };
         }
 

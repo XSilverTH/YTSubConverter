@@ -274,14 +274,16 @@ namespace YTSubConverter.Shared.Formats.Ttml
                               TtmlTextAlign.Justify => origin.X,
                               TtmlTextAlign.Center => origin.X + extent.Width / 2,
                               TtmlTextAlign.Right => origin.X + extent.Width,
-                              TtmlTextAlign.End => origin.X + extent.Width
+                              TtmlTextAlign.End => origin.X + extent.Width,
+                              _ => throw new NotSupportedException()
                           };
                 float y = context.Style.DisplayAlign switch
                           {
                               TtmlDisplayAlign.Before => origin.Y,
                               TtmlDisplayAlign.Justify => origin.Y,
                               TtmlDisplayAlign.Center => origin.Y + extent.Height / 2,
-                              TtmlDisplayAlign.After => origin.Y + extent.Height
+                              TtmlDisplayAlign.After => origin.Y + extent.Height,
+                              _ => throw new NotSupportedException()
                           };
                 position = new PointF(x, y);
             }
@@ -618,13 +620,15 @@ namespace YTSubConverter.Shared.Formats.Ttml
                             {
                                 TtmlTextAlign.Left => position.X,
                                 TtmlTextAlign.Center => position.X - VideoDimensions.Width / 2,
-                                TtmlTextAlign.Right => position.X - VideoDimensions.Width
+                                TtmlTextAlign.Right => position.X - VideoDimensions.Width,
+                                _ => throw new NotSupportedException()
                             };
             float originY = displayAlign switch
                             {
                                 TtmlDisplayAlign.Before => position.Y,
                                 TtmlDisplayAlign.Center => position.Y - VideoDimensions.Height / 2,
-                                TtmlDisplayAlign.After => position.Y - VideoDimensions.Height
+                                TtmlDisplayAlign.After => position.Y - VideoDimensions.Height,
+                                _ => throw new NotSupportedException()
                             };
             writer.WriteAttributeString("tts", "origin", null, new TtmlSize(originX, TtmlUnit.Pixels, originY, TtmlUnit.Pixels).ToString());
 
@@ -799,20 +803,24 @@ namespace YTSubConverter.Shared.Formats.Ttml
                                                   {
                                                       TtmlTextAlign.Left => AnchorPoint.TopLeft,
                                                       TtmlTextAlign.Center => AnchorPoint.TopCenter,
-                                                      TtmlTextAlign.Right => AnchorPoint.TopRight
+                                                      TtmlTextAlign.Right => AnchorPoint.TopRight,
+                                                      _ => throw new NotSupportedException()
                                                   },
                        TtmlDisplayAlign.Center => textAlign switch
                                                   {
                                                       TtmlTextAlign.Left => AnchorPoint.MiddleLeft,
                                                       TtmlTextAlign.Center => AnchorPoint.Center,
-                                                      TtmlTextAlign.Right => AnchorPoint.MiddleRight
+                                                      TtmlTextAlign.Right => AnchorPoint.MiddleRight,
+                                                      _ => throw new NotSupportedException()
                                                   },
                        TtmlDisplayAlign.After => textAlign switch
                                                  {
                                                      TtmlTextAlign.Left => AnchorPoint.BottomLeft,
                                                      TtmlTextAlign.Center => AnchorPoint.BottomCenter,
-                                                     TtmlTextAlign.Right => AnchorPoint.BottomRight
-                                                 }
+                                                     TtmlTextAlign.Right => AnchorPoint.BottomRight,
+                                                     _ => throw new NotSupportedException()
+                                                 },
+                       _ => throw new NotSupportedException()
                    };
         }
 
@@ -828,7 +836,8 @@ namespace YTSubConverter.Shared.Formats.Ttml
                        AnchorPoint.MiddleRight => (TtmlDisplayAlign.Center, TtmlTextAlign.Right),
                        AnchorPoint.BottomLeft => (TtmlDisplayAlign.After, TtmlTextAlign.Left),
                        AnchorPoint.BottomCenter => (TtmlDisplayAlign.After, TtmlTextAlign.Center),
-                       AnchorPoint.BottomRight => (TtmlDisplayAlign.After, TtmlTextAlign.Right)
+                       AnchorPoint.BottomRight => (TtmlDisplayAlign.After, TtmlTextAlign.Right),
+                       _ => throw new NotSupportedException()
                    };
         }
 
@@ -840,20 +849,24 @@ namespace YTSubConverter.Shared.Formats.Ttml
                                            {
                                                TtmlPosHBase.Left => AnchorPoint.TopLeft,
                                                TtmlPosHBase.Center => AnchorPoint.TopCenter,
-                                               TtmlPosHBase.Right => AnchorPoint.TopRight
+                                               TtmlPosHBase.Right => AnchorPoint.TopRight,
+                                               _ => throw new NotSupportedException()
                                            },
                        TtmlPosVBase.Center => hBase switch
                                               {
                                                   TtmlPosHBase.Left => AnchorPoint.MiddleLeft,
                                                   TtmlPosHBase.Center => AnchorPoint.Center,
-                                                  TtmlPosHBase.Right => AnchorPoint.MiddleRight
+                                                  TtmlPosHBase.Right => AnchorPoint.MiddleRight,
+                                                  _ => throw new NotSupportedException()
                                               },
                        TtmlPosVBase.Bottom => hBase switch
                                               {
                                                   TtmlPosHBase.Left => AnchorPoint.BottomLeft,
                                                   TtmlPosHBase.Center => AnchorPoint.BottomCenter,
-                                                  TtmlPosHBase.Right => AnchorPoint.BottomRight
-                                              }
+                                                  TtmlPosHBase.Right => AnchorPoint.BottomRight,
+                                                  _ => throw new NotSupportedException()
+                                              },
+                       _ => throw new NotSupportedException()
                    };
         }
 

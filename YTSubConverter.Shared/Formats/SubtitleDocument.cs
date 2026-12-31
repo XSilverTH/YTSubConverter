@@ -271,9 +271,7 @@ namespace YTSubConverter.Shared.Formats
 
                 if (timeGapBefore < 50 && timeGapBefore < timeGapAfter)
                     endTimeIdx--;
-                else if (timeGapAfter < 50 && timeGapAfter <= timeGapBefore)
-                    ;
-                else
+                else if (!(timeGapAfter < 50 && timeGapAfter <= timeGapBefore))
                     continue;
 
                 line.End = startTimes.Keys[endTimeIdx];
